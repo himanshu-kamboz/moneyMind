@@ -67,4 +67,8 @@ if (savedProfile) {
 
     if (name) name.textContent = savedProfile.fullName;
     if (avatar) avatar.textContent = initials;
+
+    const helloUser = document.querySelector('.helloUser');
+
+    helloUser.textContent = `Welcome, ${savedProfile.fullName}`;
 }

@@ -1,3 +1,5 @@
+import { getTransactions } from "./services/transactionService.js";
+
 const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
 
 if (savedProfile) {
@@ -15,3 +17,32 @@ if (savedProfile) {
     if (name) name.textContent = savedProfile.fullName;
     if (avatar) avatar.textContent = initials;
 }
+
+const transactions = getTransactions();
+
+
+const selectedMonth = document.querySelector('#dashboard-month').value;
+
+const monthlyTransactions = transactions.filter(transaction => {
+    return transaction.date.startsWith(selectedMonth);
+})
+
+const monthlyIncome = monthlyTransactions
+    .filter(item => item.type === 'income')
+    .reduce((total, item) => total + item.amount, 0);
+
+const displayIncome = document.querySelector('#monthlyIncome');
+displayIncome.textContent = `₹ ${monthlyIncome}`;
+
+const monthlyExpense = monthlyTransactions
+    .filter(item => item.type === 'expense')
+    .reduce((total, item) => total + item.amount, 0);
+
+const displayExpense = document.querySelector('#monthlyExpense');
+displayExpense.textContent = `₹ ${monthlyExpense}`;
+
+const monthlyBalance = monthlyIncome - monthlyExpense;
+
+const displayBalance = document.querySelector('#monthlyBalance');
+
+displayBalance.textContent = `₹ ${monthlyBalance}`;
