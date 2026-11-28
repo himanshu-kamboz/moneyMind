@@ -8,6 +8,7 @@
     <meta name="description" content="Explore spending categories and monthly financial performance with MoneyMind.">
     <title>Analytics · MoneyMind</title>
     <link rel="icon" type="image/png" href="../images/MoneyMind%20Growth%20Monogram.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../style.css">
@@ -105,87 +106,109 @@
                     </article>
                 </section>
 
-                <section class="dashboard-grid analytics-grid" aria-label="Income and expense analysis">
-                    <article class="panel">
+                <!-- FINANCIAL GRAPHS -->
+                <section class="analytics-chart-grid">
+
+                    <!-- INCOME VS EXPENSES -->
+                    <article class="panel chart-panel cashflow-panel">
+
                         <header class="panel-heading">
                             <div>
                                 <h2 class="panel-title">Income vs. expenses</h2>
                                 <p class="panel-subtitle">Monthly comparison · INR</p>
                             </div>
+
                             <div class="chart-legend">
-                                <span class="legend-item"><i class="legend-dot"></i>Income</span>
-                                <span class="legend-item"><i class="legend-dot expense"></i>Expenses</span>
+                                <span class="legend-item">
+                                    <i class="legend-dot"></i>
+                                    Income
+                                </span>
+
+                                <span class="legend-item">
+                                    <i class="legend-dot expense"></i>
+                                    Expenses
+                                </span>
                             </div>
                         </header>
-                        <div class="chart-total">₹51,660 <span>net for November</span></div>
-                        <svg class="comparison-chart analytics-chart" viewBox="0 0 620 195" role="img"
-                            aria-labelledby="analytics-chart-title analytics-chart-desc" preserveAspectRatio="none">
-                            <title id="analytics-chart-title">Income and expenses over six months</title>
-                            <desc id="analytics-chart-desc">Illustrative monthly income and expense lines from June to
-                                November, with income above expenses.</desc>
-                            <line class="chart-gridline" x1="43" y1="20" x2="612" y2="20" />
-                            <line class="chart-gridline" x1="43" y1="59" x2="612" y2="59" />
-                            <line class="chart-gridline" x1="43" y1="98" x2="612" y2="98" />
-                            <line class="chart-gridline" x1="43" y1="137" x2="612" y2="137" />
-                            <text class="chart-axis-label" x="0" y="23">₹90k</text>
-                            <text class="chart-axis-label" x="0" y="62">₹60k</text>
-                            <text class="chart-axis-label" x="0" y="101">₹30k</text>
-                            <text class="chart-axis-label" x="9" y="140">₹0</text>
-                            <path class="chart-expense"
-                                d="M48 111 C86 107 108 105 143 100 S205 91 238 96 S300 81 333 84 S395 76 428 81 S490 68 523 74 S580 60 608 64" />
-                            <path class="chart-income"
-                                d="M48 80 C86 75 107 71 143 69 S205 56 238 59 S300 48 333 52 S395 36 428 41 S490 28 523 33 S582 17 608 21" />
-                            <circle class="chart-marker" cx="608" cy="21" r="4" />
-                            <text class="chart-axis-label" x="47" y="162">Jun</text>
-                            <text class="chart-axis-label" x="158" y="162">Jul</text>
-                            <text class="chart-axis-label" x="270" y="162">Aug</text>
-                            <text class="chart-axis-label" x="382" y="162">Sep</text>
-                            <text class="chart-axis-label" x="494" y="162">Oct</text>
-                            <text class="chart-axis-label" x="596" y="162">Nov</text>
-                        </svg>
+
+                        <div class="chart-total" id="netSavings">
+                            ₹0
+                            <span>Net savings</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="cashflowChart"></canvas>
+                        </div>
+
                     </article>
 
-                    <article class="panel spending-panel">
+
+                    <!-- SPENDING BY CATEGORY -->
+                    <article class="panel chart-panel">
+
                         <header class="panel-heading">
                             <div>
-                                <h2 class="panel-title">Category breakdown</h2>
-                                <p class="panel-subtitle">November expenses</p>
+                                <h2 class="panel-title">Spending by category</h2>
+                                <p class="panel-subtitle">Your expenses at a glance</p>
                             </div>
                         </header>
-                        <div class="spending-score">
-                            <div class="donut-chart" role="img"
-                                aria-label="Sample expense categories, led by housing at 33 percent">
-                                <div class="donut-center"><strong>₹32.8k</strong><span>Total spend</span></div>
+
+                        <div class="donut-wrapper">
+
+                            <div class="donut-container">
+                                <canvas id="categoryChart"></canvas>
+
+                                <div class="donut-center">
+                                    <strong id="categoryTotal">₹0</strong>
+                                    <span>Total spend</span>
+                                </div>
                             </div>
-                            <div class="top-category"><span>Highest
-                                    category</span><strong>Housing</strong><b>₹10,800</b></div>
+
                         </div>
-                        <div class="category-list">
-                            <div class="category-row"><span class="category-name"><i
-                                        class="category-dot"></i>Housing</span><span
-                                    class="category-amount">₹10,800</span><span class="category-track"><i
-                                        class="category-fill" style="width: 100%"></i></span></div>
-                            <div class="category-row"><span class="category-name"><i class="category-dot food"></i>Food
-                                    &amp; dining</span><span class="category-amount">₹7,200</span><span
-                                    class="category-track"><i class="category-fill food" style="width: 67%"></i></span>
-                            </div>
-                            <div class="category-row"><span class="category-name"><i
-                                        class="category-dot transport"></i>Transport</span><span
-                                    class="category-amount">₹5,580</span><span class="category-track"><i
-                                        class="category-fill transport" style="width: 52%"></i></span></div>
-                            <div class="category-row"><span class="category-name"><i
-                                        class="category-dot shopping"></i>Shopping</span><span
-                                    class="category-amount">₹4,260</span><span class="category-track"><i
-                                        class="category-fill shopping" style="width: 39%"></i></span></div>
-                            <div class="category-row"><span class="category-name"><i
-                                        class="category-dot health"></i>Health &amp; other</span><span
-                                    class="category-amount">₹5,000</span><span class="category-track"><i
-                                        class="category-fill health" style="width: 46%"></i></span></div>
+
+                        <div class="category-list" id="categoryList">
+                            <!-- Generated through JavaScript -->
                         </div>
+
                     </article>
+
+
+                    <!-- MONTHLY PERFORMANCE -->
+                    <article class="panel chart-panel">
+
+                        <header class="panel-heading">
+                            <div>
+                                <h2 class="panel-title">Monthly performance</h2>
+                                <p class="panel-subtitle">Income and expenses over six months</p>
+                            </div>
+                        </header>
+
+                        <div class="chart-container performance-chart">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+
+                    </article>
+
+
+                    <!-- EXPENSE DISTRIBUTION -->
+                    <article class="panel chart-panel">
+
+                        <header class="panel-heading">
+                            <div>
+                                <h2 class="panel-title">Expense distribution</h2>
+                                <p class="panel-subtitle">Where your money goes</p>
+                            </div>
+                        </header>
+
+                        <div class="chart-container distribution-chart">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+
+                    </article>
+
                 </section>
 
-                <section class="lower-grid analytics-lower" aria-label="Monthly performance and summary">
+                <!-- <section class="lower-grid analytics-lower" aria-label="Monthly performance and summary">
                     <article class="panel transaction-panel">
                         <header class="panel-heading management-heading">
                             <div>
@@ -261,7 +284,7 @@
                         </div>
                         <div class="insight-stat"><span>Largest category share</span><strong>32.9%</strong></div>
                     </aside>
-                </section>
+                </section> -->
             </main>
         </div>
     </div>
