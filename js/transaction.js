@@ -1,10 +1,9 @@
 import {
     getTransactions,
-    addTransaction,
-    saveTransactions
+    addTransaction
 } from "./services/transactionService.js";
 
-const transactions = getTransactions();
+let transactions = getTransactions();
 
 const incomeForm = document.querySelector('.income-form');
 const cancelIncome = document.querySelector('#cancelIncome');
@@ -41,7 +40,9 @@ if (incomeForm) {
             type: 'income'
         })
 
-        console.log('income saved')
+        transactions = getTransactions();
+        renderTransaction();
+        alert('income added successful');
 
     });
 }
@@ -80,19 +81,38 @@ if (expenseForm) {
             ...expense,
             type: 'expense'
         })
-        console.log('expense saved');
+
+        transactions = getTransactions();
+        renderTransaction();
+        alert('expense added successful');
     });
 }
 
-const tableBody = document.querySelector('#transactionTableBody');
+let visibleTransaction = 7;
+const transactionPerPage = 7;
 
-tableBody.innerHTML = "";
+const showMoreBtn = document.querySelector('#showMoreBtn');
 
-transactions.forEach(transaction => {
+function renderTransaction() {
 
-    const row = document.createElement('tr');
+    transactions = getTransactions();
 
-    row.innerHTML = `
+    const sortedTransactions = [...transactions].sort((a, b) => {
+        return new Date(b.date) - new Date(a.date);
+    });
+
+    const displayTransaction = sortedTransactions.slice(0, visibleTransaction);
+
+    const tableBody = document.querySelector('#transactionTableBody');
+
+    if (!tableBody) return;
+    tableBody.innerHTML = "";
+
+    displayTransaction.forEach(transaction => {
+
+        const row = document.createElement('tr');
+
+        row.innerHTML = `
         <td>${transaction.date}</td>
         <td>${transaction.title}</td>
         <td>${transaction.category}</td>
@@ -103,9 +123,33 @@ transactions.forEach(transaction => {
             <button class="text-action delete-action">Delete</button>
         </td>
     `
-    tableBody.appendChild(row);
+        tableBody.appendChild(row);
 
-});
+    });
+
+    if (sortedTransactions.length > transactionPerPage) {
+        showMoreBtn.style.display = 'block';
+
+        showMoreBtn.textContent =
+            visibleTransaction >= sortedTransactions.length
+                ? 'Show Less'
+                : 'Show More';
+    }
+}
+
+if (showMoreBtn) {
+    showMoreBtn.addEventListener('click', function () {
+        if (visibleTransaction >= transactions.length) {
+            visibleTransaction = transactionPerPage;
+        } else {
+            visibleTransaction = transactions.length;
+        }
+
+        renderTransaction();
+    });
+}
+
+renderTransaction();
 
 const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
 
@@ -124,3 +168,4 @@ if (savedProfile) {
     if (name) name.textContent = savedProfile.fullName;
     if (avatar) avatar.textContent = initials;
 }
+

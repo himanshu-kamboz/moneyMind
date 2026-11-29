@@ -90,7 +90,7 @@
                     </div>
                 </section>
 
-                <section class="panel filter-panel" aria-label="Transaction search and filters">
+                <!-- <section class="panel filter-panel" aria-label="Transaction search and filters">
                     <div class="transaction-filters">
                         <label class="filter-control search-control">
                             <span>Search</span>
@@ -124,13 +124,14 @@
                             </select>
                         </label>
                     </div>
-                </section>
+                </section> -->
 
                 <section class="panel transaction-panel management-panel" aria-labelledby="history-title">
                     <header class="panel-heading management-heading">
                         <div>
                             <h2 class="panel-title" id="history-title">Transaction history</h2>
                         </div>
+                        <button class="showMoreBtn" id="showMoreBtn" type="button">Show More</button>
                     </header>
                     <div class="table-scroll">
                         <table class="transaction-table management-table">
@@ -145,7 +146,7 @@
                                 </tr>
                             </thead>
                             <tbody id="transactionTableBody">
-                                
+
                             </tbody>
                         </table>
                     </div>
@@ -195,7 +196,8 @@
                                             rows="3" placeholder="Add a note"></textarea></label>
                                 </div>
                                 <div class="form-actions"><button class="button button-primary" type="submit">Save
-                                        Income</button><button class="button button-quiet" id="cancelIncome" type="button">Cancel</button>
+                                        Income</button><button class="button button-quiet" id="cancelIncome"
+                                        type="button">Cancel</button>
                                 </div>
                             </form>
                         </section>

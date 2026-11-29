@@ -1686,6 +1686,21 @@ svg {
     background: #713232;
 }
 
+.showMoreBtn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--green);
+    padding: 0 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.showMoreBtn:hover {
+    color: var(--green-strong);
+}
+
 .filter-panel {
     margin-bottom: 14px;
     padding: 15px;

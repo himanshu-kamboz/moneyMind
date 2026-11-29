@@ -8,7 +8,7 @@ document.querySelector('#newDate').textContent = date.toLocaleDateString("en-CA"
     year: "numeric"
 });
 
-const transactions = getTransactions();
+let transactions = getTransactions();
 
 const selectedMonth = document.querySelector('#dashboard-month').value;
 
@@ -36,20 +36,39 @@ const displayBalance = document.querySelector('#monthlyBalance');
 
 displayBalance.textContent = `₹ ${monthlyBalance}`;
 
-const tableBody = document.querySelector('#dashboardTableBody');
+let visibleTransaction = 7;
+const transactionPerPage = 7;
 
-monthlyTransactions.forEach(transaction => {
+function renderTransaction() {
 
-    const row = document.createElement('tr');
-    row.innerHTML = `
+    transactions = getTransactions();
+
+    const sortedTransactions = [...monthlyTransactions].sort((a, b) => {
+        return new Date(b.date) - new Date(a.date);
+    });
+
+    const displayTransaction = sortedTransactions.slice(0, visibleTransaction);
+
+    const tableBody = document.querySelector('#dashboardTableBody');
+
+    if (!tableBody) return;
+    tableBody.textContent = " ";
+
+    displayTransaction.forEach(transaction => {
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
         <td>${transaction.title}</td>
         <td>${transaction.category}</td>
         <td>${transaction.date}</td>
         <td>₹${transaction.amount}</td>
         `;
 
-    tableBody.appendChild(row);
-})
+        tableBody.appendChild(row);
+    })
+}
+
+renderTransaction();
 
 const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
 
