@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0C0E0D">
+    <meta name="theme-color" content="#0B0F17">
     <meta name="description" content="Review and organize income and expenses in MoneyMind.">
     <title>Transactions · MoneyMind</title>
     <link rel="icon" type="image/png" href="../images/MoneyMind%20Growth%20Monogram.png">
@@ -85,46 +85,53 @@
                         <p>Review and organize your recent activity.</p>
                     </div>
                     <div class="page-actions">
-                        <button class="button button-secondary" type="button">+ Add Income</button>
-                        <button class="button button-primary" type="button">+ Add Expense</button>
+                        <button class="button button-secondary" id="jumpToIncomeBtn" type="button">+ Add Income</button>
+                        <button class="button button-primary" id="jumpToExpenseBtn" type="button">+ Add Expense</button>
                     </div>
                 </section>
 
-                <!-- <section class="panel filter-panel" aria-label="Transaction search and filters">
+                <section class="panel filter-panel" aria-label="Transaction search and filters">
                     <div class="transaction-filters">
                         <label class="filter-control search-control">
                             <span>Search</span>
-                            <input type="search" placeholder="Search descriptions" aria-label="Search transactions">
+                            <input id="filterSearch" type="search" placeholder="Search title, note, or category" aria-label="Search transactions">
                         </label>
                         <label class="filter-control">
                             <span>Category</span>
-                            <select aria-label="Filter by category">
-                                <option>All categories</option>
-                                <option>Housing</option>
-                                <option>Food &amp; dining</option>
-                                <option>Transport</option>
-                                <option>Shopping</option>
-                                <option>Salary</option>
+                            <select id="filterCategory" aria-label="Filter by category">
+                                <option value="all">All categories</option>
+                                <option value="Housing">Housing</option>
+                                <option value="Food & dining">Food &amp; dining</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Health">Health</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Investment">Investment</option>
+                                <option value="Other">Other</option>
                             </select>
                         </label>
                         <label class="filter-control">
                             <span>From</span>
-                            <input type="date" aria-label="Start date">
+                            <input id="filterFrom" type="date" aria-label="Start date">
                         </label>
                         <label class="filter-control">
                             <span>To</span>
-                            <input type="date" aria-label="End date">
+                            <input id="filterTo" type="date" aria-label="End date">
                         </label>
                         <label class="filter-control">
                             <span>Type</span>
-                            <select aria-label="Filter by transaction type">
-                                <option>All types</option>
-                                <option>Income</option>
-                                <option>Expense</option>
+                            <select id="filterType" aria-label="Filter by transaction type">
+                                <option value="all">All types</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
                             </select>
                         </label>
+                        <div class="filter-actions">
+                            <button class="button button-quiet" id="resetFiltersBtn" type="button">Reset</button>
+                        </div>
                     </div>
-                </section> -->
+                </section>
 
                 <section class="panel transaction-panel management-panel" aria-labelledby="history-title">
                     <header class="panel-heading management-heading">
@@ -155,13 +162,13 @@
                 <section class="form-previews" aria-labelledby="forms-title">
                     <header class="section-heading">
                         <div>
-                            <p class="eyebrow">Interface preview</p>
-                            <h2 id="forms-title">Transaction forms</h2>
+                            <p class="eyebrow">Record activity</p>
+                            <h2 id="forms-title">Add transactions</h2>
                         </div>
                     </header>
 
                     <div class="form-preview-grid">
-                        <section class="panel form-card" aria-labelledby="income-form-title">
+                        <section class="panel form-card" id="incomeCard" aria-labelledby="income-form-title">
                             <div class="form-card-heading">
                                 <span class="form-kicker">Income</span>
                                 <h3 id="income-form-title">Add income</h3>
@@ -202,7 +209,7 @@
                             </form>
                         </section>
 
-                        <section class="panel form-card" aria-labelledby="expense-form-title">
+                        <section class="panel form-card" id="expenseCard" aria-labelledby="expense-form-title">
                             <div class="form-card-heading">
                                 <span class="form-kicker expense-kicker">Expense</span>
                                 <h3 id="expense-form-title">Add expense</h3>
@@ -248,27 +255,27 @@
                     </div>
                 </section>
 
-                <section class="panel form-card edit-preview" id="edit-preview" aria-labelledby="edit-form-title">
+                <section class="panel form-card edit-preview" id="edit-preview" aria-labelledby="edit-form-title" hidden>
                     <div class="form-card-heading">
-                        <span class="form-kicker">Edit preview · sample record</span>
-                        <h3 id="edit-form-title">Edit transaction</h3>
+                        <span class="form-kicker" id="editFormKicker">Edit transaction</span>
+                        <h3 id="edit-form-title">Update record</h3>
                     </div>
-                    <form>
+                    <form id="editTransactionForm">
+                        <input type="hidden" id="edit-transaction-id">
                         <div class="form-grid edit-grid">
                             <label class="form-field"><span>Transaction title</span><input id="edit-transaction-title"
-                                    type="text" value="Monthly salary" required></label>
+                                    type="text" required></label>
                             <label class="form-field"><span>Amount</span><input id="edit-amount" type="number"
-                                    value="78000" min="0.01" step="0.01" required></label>
-                            <label class="form-field"><span>Category</span><select id="edit-category">
-                                    <option selected>Salary</option>
-                                    <option>Freelance</option>
-                                    <option>Investment</option>
-                                    <option>Other</option>
+                                    min="0.01" step="0.01" required></label>
+                            <label class="form-field"><span>Type</span><select id="edit-type">
+                                    <option value="income">Income</option>
+                                    <option value="expense">Expense</option>
                                 </select></label>
+                            <label class="form-field"><span>Category</span><select id="edit-category" required></select></label>
                             <label class="form-field"><span>Date</span><input id="edit-date" type="date"
                                     required></label>
-                            <label class="form-field"><span>Payment method</span><select id="edit-payment-method">
-                                    <option selected>Bank transfer</option>
+                            <label class="form-field"><span>Payment method</span><select id="edit-payment-method" required>
+                                    <option>Bank transfer</option>
                                     <option>Cash</option>
                                     <option>Card</option>
                                     <option>Other</option>
@@ -277,7 +284,7 @@
                                     id="edit-description" rows="2" placeholder="Add a note"></textarea></label>
                         </div>
                         <div class="form-actions"><button class="button button-primary" type="submit">Save
-                                Changes</button><button class="button button-quiet" type="button">Cancel</button></div>
+                                Changes</button><button class="button button-quiet" id="cancelEditBtn" type="button">Cancel</button></div>
                     </form>
                 </section>
             </main>

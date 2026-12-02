@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0C0E0D">
+    <meta name="theme-color" content="#0B0F17">
     <meta name="description" content="Manage your MoneyMind profile and application preferences.">
     <title>Settings · MoneyMind</title>
     <link rel="icon" type="image/png" href="../images/MoneyMind%20Growth%20Monogram.png">
@@ -52,7 +52,7 @@
                 </a>
             </nav>
             <div class="sidebar-spacer"></div>
-            <div class="sidebar-bottom"> 
+            <div class="sidebar-bottom">
                 <div class="profile-card">
                     <span class="avatar" aria-hidden="true" id="sidebarAvatar">AM</span>
                     <span class="profile-copy">
@@ -81,10 +81,6 @@
                     <nav class="settings-nav" aria-label="Settings sections">
                         <a href="#profile">Profile</a>
                         <a href="#appearance">Appearance</a>
-                        <a href="#regional">Currency &amp; region</a>
-                        <a href="#dashboard-preferences">Dashboard</a>
-                        <a href="#notifications">Notifications</a>
-                        <a href="#security">Security &amp; privacy</a>
                         <a href="#data-management">Data management</a>
                     </nav>
 
@@ -98,15 +94,19 @@
                             </header>
                             <div class="profile-edit-layout">
                                 <div class="profile-summary">
-                                    <span class="avatar profile-avatar" aria-hidden="true">AM</span>
-                                    <div><strong>Alex Morgan</strong><span>Profile photo</span></div>
-                                    <button class="button button-secondary" type="button">Change photo</button>
+                                    <span class="avatar profile-avatar" id="settingsAvatar" aria-hidden="true">AM</span>
+                                    <div>
+                                        <strong id="settingsProfileName">Alex Morgan</strong>
+                                        <span>Profile photo</span>
+                                    </div>
+                                    <input type="file" id="avatarFileInput" accept="image/*" hidden>
+                                    <button class="button button-secondary" id="changePhotoBtn" type="button">Change photo</button>
                                 </div>
                                 <div class="settings-fields profile-fields">
-                                    <label class="form-field"><span>Full name</span><input type="text" value="Alex Morgan"></label>
-                                    <label class="form-field"><span>Email address</span><input type="email" value="alex.morgan@example.com"></label>
-                                    <label class="form-field"><span>Username</span><input type="text" value="alexmorgan"></label>
-                                    <div class="settings-save"><button class="button button-primary" type="button">Edit Profile</button></div>
+                                    <label class="form-field"><span>Full name</span><input id="profileFullName" type="text" value="Alex Morgan"></label>
+                                    <label class="form-field"><span>Email address</span><input id="profileEmail" type="email" value="alex.morgan@example.com"></label>
+                                    <label class="form-field"><span>Username</span><input id="profileUsername" type="text" value="alexmorgan"></label>
+                                    <div class="settings-save"><button class="button button-primary" id="profileEditBtn" type="button">Edit Profile</button></div>
                                 </div>
                             </div>
                         </section>
@@ -122,92 +122,57 @@
                                 <legend>Color mode</legend>
                                 <div class="theme-options">
                                     <label class="theme-option">
-                                        <input type="radio" name="color-mode" checked>
+                                        <input type="radio" name="color-mode" value="dark" checked>
                                         <span class="theme-swatch theme-swatch-dark"><i></i><i></i><i></i></span>
-                                        <span>Dark mode</span>
+                                        <span>Midnight Slate (Dark)</span>
                                     </label>
                                     <label class="theme-option">
-                                        <input type="radio" name="color-mode">
+                                        <input type="radio" name="color-mode" value="light">
                                         <span class="theme-swatch theme-swatch-light"><i></i><i></i><i></i></span>
-                                        <span>Light mode</span>
+                                        <span>Daylight Slate (Light)</span>
                                     </label>
                                 </div>
                             </fieldset>
                             <div class="settings-fields appearance-fields">
-                                <label class="form-field"><span>Theme preference</span><select><option>Use selected mode</option><option>Match device settings</option></select></label>
+                                <label class="form-field"><span>Theme preference</span><select id="themePreference">
+                                    <option value="manual">Use selected mode</option>
+                                    <option value="system">Match device settings</option>
+                                </select></label>
                                 <div class="appearance-preview" aria-label="Interface appearance preview">
                                     <div class="preview-topline"><span></span><i></i><i></i></div>
                                     <div class="preview-content"><div class="preview-side"></div><div class="preview-main"><i></i><i></i><i></i></div></div>
-                                    <span class="preview-caption">Interface preview</span>
+                                    <span class="preview-caption">Active theme preview</span>
                                 </div>
                             </div>
                         </section>
-                        
-                        <!-- <section class="panel settings-section" id="security" aria-labelledby="security-title">
-                            <header class="settings-section-heading">
-                                <div>
-                                    <h2 id="security-title">Security &amp; privacy</h2>
-                                    <p>Review sign-in and personal data preferences.</p>
-                                </div>
-                            </header>
-                            <h3 class="settings-subheading">Change password</h3>
-                            <div class="settings-fields security-fields">
-                                <label class="form-field"><span>New password</span><input type="password" placeholder="Enter a new password" autocomplete="new-password"></label>
-                                <label class="form-field"><span>Confirm password</span><input type="password" placeholder="Confirm your new password" autocomplete="new-password"></label>
-                            </div>
-                            <div class="section-action"><button class="button button-secondary" type="button">Update password</button></div>
-                            <h3 class="settings-subheading privacy-heading">Privacy preferences</h3>
-                            <div class="switch-list">
-                                <label class="switch-row"><span><strong>Personalized insights</strong><small>Use account activity to tailor financial summaries.</small></span><input class="switch-input" type="checkbox" checked><i class="switch-track"></i></label>
-                                <label class="switch-row"><span><strong>Product research</strong><small>Allow anonymized usage data to improve the experience.</small></span><input class="switch-input" type="checkbox"><i class="switch-track"></i></label>
-                            </div>
-                            <div class="security-info">
-                                <div><span>Account security</span><strong>Password protected</strong></div>
-                                <div><span>Last password update</span><strong>Not available</strong></div>
-                            </div>
-                        </section> -->
 
                         <section class="panel settings-section" id="data-management" aria-labelledby="data-title">
                             <header class="settings-section-heading">
                                 <div>
                                     <h2 id="data-title">Data management</h2>
-                                    <p>Manage a copy of your information and account data.</p>
+                                    <p>Back up, restore, or reset your local MoneyMind data.</p>
                                 </div>
                             </header>
                             <div class="data-action-row">
-                                <div><strong>Export financial data</strong><p>Prepare a copy of your records for your own use.</p></div>
-                                <button class="button button-secondary" type="button">Export data</button>
+                                <div><strong>Load sample transactions</strong><p>Populate realistic income and expenses for the last 6 months to test charts.</p></div>
+                                <button class="button button-secondary" id="loadSampleBtn" type="button">Load sample data</button>
                             </div>
                             <div class="data-action-row">
-                                <div><strong>Import data</strong><p>Choose a supported file to prepare an import.</p></div>
-                                <button class="button button-secondary" type="button">Import data</button>
+                                <div><strong>Export financial data</strong><p>Download a JSON backup of your transactions and profile.</p></div>
+                                <button class="button button-secondary" id="exportDataBtn" type="button">Export JSON</button>
+                            </div>
+                            <div class="data-action-row">
+                                <div><strong>Import data</strong><p>Restore transactions from a previously exported MoneyMind JSON file.</p></div>
+                                <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+                                <button class="button button-secondary" id="importDataBtn" type="button">Import JSON</button>
                             </div>
                             <div class="data-action-row destructive-row">
-                                <div><strong>Clear application data</strong><p>Remove locally stored application information.</p></div>
-                                <button class="button button-danger" type="button">Clear data</button>
+                                <div><strong>Clear application data</strong><p>Remove all locally stored transactions while keeping your account.</p></div>
+                                <button class="button button-danger" id="clearDataBtn" type="button">Clear data</button>
                             </div>
                             <div class="data-action-row destructive-row">
-                                <div><strong>Delete account</strong><p>Permanently remove this account and its information.</p></div>
-                                <button class="button button-danger" type="button">Delete account</button>
-                            </div>
-
-                            <div class="confirmation-previews">
-                                <details class="confirmation-disclosure">
-                                    <summary>Preview clear data confirmation</summary>
-                                    <dialog class="settings-dialog" open aria-labelledby="clear-confirm-title">
-                                        <h3 id="clear-confirm-title">Clear application data?</h3>
-                                        <p>This preview represents a confirmation step before locally stored application data is removed.</p>
-                                        <div class="form-actions"><button class="button button-danger" type="button">Confirm clear data</button><button class="button button-quiet" type="button">Cancel</button></div>
-                                    </dialog>
-                                </details>
-                                <details class="confirmation-disclosure">
-                                    <summary>Preview delete account confirmation</summary>
-                                    <dialog class="settings-dialog" open aria-labelledby="account-delete-title">
-                                        <h3 id="account-delete-title">Delete this account?</h3>
-                                        <p>Account deletion is permanent. This visual preview does not delete or change account data.</p>
-                                        <div class="form-actions"><button class="button button-danger" type="button">Confirm account deletion</button><button class="button button-quiet" type="button">Cancel</button></div>
-                                    </dialog>
-                                </details>
+                                <div><strong>Delete account</strong><p>Permanently remove your local profile, credentials, and all transactions.</p></div>
+                                <button class="button button-danger" id="deleteAccountBtn" type="button">Delete account</button>
                             </div>
                         </section>
                     </div>
@@ -215,6 +180,25 @@
             </main>
         </div>
     </div>
+
+    <dialog class="settings-dialog" id="clearDataDialog" aria-labelledby="clear-confirm-title">
+        <h3 id="clear-confirm-title">Clear all transactions?</h3>
+        <p>This will permanently remove all locally stored income and expense records on this device.</p>
+        <div class="form-actions">
+            <button class="button button-quiet" id="cancelClearBtn" type="button">Cancel</button>
+            <button class="button button-danger" id="confirmClearBtn" type="button">Confirm clear data</button>
+        </div>
+    </dialog>
+
+    <dialog class="settings-dialog" id="deleteAccountDialog" aria-labelledby="account-delete-title">
+        <h3 id="account-delete-title">Delete this account?</h3>
+        <p>This removes your profile, login details, and all transaction history from local storage and signs you out.</p>
+        <div class="form-actions">
+            <button class="button button-quiet" id="cancelDeleteBtn" type="button">Cancel</button>
+            <button class="button button-danger" id="confirmDeleteBtn" type="button">Confirm account deletion</button>
+        </div>
+    </dialog>
+
     <script type="module" src="../js/setting.js"></script>
 </body>
 

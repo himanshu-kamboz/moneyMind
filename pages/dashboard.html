@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0C0E0D">
+    <meta name="theme-color" content="#0B0F17">
     <meta name="description" content="A clear view of your MoneyMind account and monthly finances.">
     <title>Overview · MoneyMind</title>
     <link rel="icon" type="image/png" href="../images/MoneyMind%20Growth%20Monogram.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../style.css">
@@ -79,7 +80,7 @@
         </aside>
 
         <div class="main-area">
-               <main class="dashboard-content" id="overview">
+            <main class="dashboard-content" id="overview">
                 <section class="page-heading" aria-labelledby="page-title">
                     <div>
                         <p class="eyebrow" id="newDate"></p>
@@ -108,7 +109,7 @@
                                 </svg>
                             </span>
                         </div>
-                        <strong class="metric-value" id="monthlyBalance"><span>₹</span></strong>
+                        <strong class="metric-value" id="monthlyBalance"></strong>
                     </article>
                     <article class="metric-card">
                         <div class="metric-top">
@@ -122,17 +123,7 @@
                                 </svg>
                             </span>
                         </div>
-                        <strong class="metric-value" id="monthlyIncome">₹</strong>
-                        <div class="metric-bottom">
-                            <span class="trend-positive">
-                                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                                    <path d="m2 8 3-3 2 2 3-4m-3 0h3v3" stroke="currentColor" stroke-width="1.3"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                12.4%
-                            </span>
-                            <span>vs. last month</span>
-                        </div>
+                        <strong class="metric-value" id="monthlyIncome"></strong>
                     </article>
                     <article class="metric-card expenses">
                         <div class="metric-top">
@@ -146,131 +137,102 @@
                                 </svg>
                             </span>
                         </div>
-                        <strong class="metric-value" id="monthlyExpense">₹</strong>
-                        <div class="metric-bottom">
-                            <span class="trend-positive">
-                                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                                    <path d="m2 4 3 3 2-2 3 4m-3 0h3V6" stroke="currentColor" stroke-width="1.3"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                4.6%
-                            </span>
-                            <span>less than last month</span>
+                        <strong class="metric-value" id="monthlyExpense"></strong>
+                    </article>
+                </section>
+
+                <section class="dashboard-grid" id="insights" aria-label="Daily cash flow and payment methods">
+                    <article class="panel chart-panel cashflow-panel">
+                        <header class="panel-heading">
+                            <div>
+                                <h2 class="panel-title">Daily cash flow &amp; balance</h2>
+                                <p class="panel-subtitle">Day-by-day spending vs. running net balance · INR</p>
+                            </div>
+
+                            <div class="chart-legend">
+                                <span class="legend-item">
+                                    <i class="legend-dot"></i>
+                                    Net balance
+                                </span>
+                                <span class="legend-item">
+                                    <i class="legend-dot expense-bar"></i>
+                                    Daily spend
+                                </span>
+                            </div>
+                        </header>
+
+                        <div class="chart-total" id="netSavings">
+                            ₹0
+                            <span>Month net cash flow</span>
+                        </div>
+
+                        <div class="chart-container dashboard-chart-container">
+                            <canvas id="dailyCashflowChart"></canvas>
+                            <p class="chart-empty" id="dailyCashflowEmpty" hidden>No transactions recorded for this month yet.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel chart-panel payment-panel">
+                        <header class="panel-heading">
+                            <div>
+                                <h2 class="panel-title">Payment method mix</h2>
+                                <p class="panel-subtitle">Expense share by channel</p>
+                            </div>
+                            <span class="period-pill" id="topPaymentPill">No spend</span>
+                        </header>
+
+                        <div class="chart-container dashboard-polar-container">
+                            <canvas id="paymentMethodChart"></canvas>
+                            <p class="chart-empty" id="paymentMethodEmpty" hidden>No expenses recorded for this month yet.</p>
+                        </div>
+
+                        <div class="payment-method-list" id="paymentMethodList"></div>
+                    </article>
+                </section>
+
+                <section class="dashboard-charts-row" aria-label="Savings rate and weekly spending rhythm">
+                    <article class="panel chart-panel">
+                        <header class="panel-heading">
+                            <div>
+                                <h2 class="panel-title">Savings rate trend</h2>
+                                <p class="panel-subtitle">Share of income saved over the last 6 months</p>
+                            </div>
+                            <span class="trend-positive" id="savingsRateDelta">0% this month</span>
+                        </header>
+
+                        <div class="chart-total" id="savingsRateHeadline">
+                            0%
+                            <span>Current savings rate</span>
+                        </div>
+
+                        <div class="chart-container dashboard-chart-container">
+                            <canvas id="savingsRateChart"></canvas>
+                            <p class="chart-empty" id="savingsRateEmpty" hidden>Add income or expenses to track your savings rate.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel chart-panel">
+                        <header class="panel-heading">
+                            <div>
+                                <h2 class="panel-title">Weekly spending rhythm</h2>
+                                <p class="panel-subtitle">Total expenses by day of the week</p>
+                            </div>
+                            <span class="period-pill" id="peakSpendDay">Peak: —</span>
+                        </header>
+
+                        <div class="chart-container dashboard-radar-container">
+                            <canvas id="weekdayRadarChart"></canvas>
+                            <p class="chart-empty" id="weekdayRadarEmpty" hidden>No expenses recorded for this month yet.</p>
                         </div>
                     </article>
                 </section>
 
-                <section class="dashboard-grid" id="insights" aria-label="Income and spending insights">
-                    <article class="panel">
-                        <header class="panel-heading">
-                            <div>
-                                <h2 class="panel-title">Income vs. expenses</h2>
-                                <p class="panel-subtitle">A six-month view of your cash flow</p>
-                            </div>
-                            <div class="chart-legend" aria-label="Chart legend">
-                                <span class="legend-item"><i class="legend-dot"></i>Income</span>
-                                <span class="legend-item"><i class="legend-dot expense"></i>Expenses</span>
-                            </div>
-                        </header>
-                        <div class="chart-total">₹51,660 <span>saved this month</span></div>
-                        <svg class="comparison-chart" viewBox="0 0 620 195" role="img"
-                            aria-labelledby="cashflow-title cashflow-desc" preserveAspectRatio="none">
-                            <title id="cashflow-title">Monthly income and expense comparison</title>
-                            <desc id="cashflow-desc">Income trends upward from June to November and remains above
-                                expenses each month.</desc>
-                            <line class="chart-gridline" x1="43" y1="20" x2="612" y2="20" />
-                            <line class="chart-gridline" x1="43" y1="59" x2="612" y2="59" />
-                            <line class="chart-gridline" x1="43" y1="98" x2="612" y2="98" />
-                            <line class="chart-gridline" x1="43" y1="137" x2="612" y2="137" />
-                            <text class="chart-axis-label" x="0" y="23">₹90k</text>
-                            <text class="chart-axis-label" x="0" y="62">₹60k</text>
-                            <text class="chart-axis-label" x="0" y="101">₹30k</text>
-                            <text class="chart-axis-label" x="9" y="140">₹0</text>
-                            <path
-                                d="M48 80 C86 75 107 71 143 69 S205 56 238 59 S300 48 333 52 S395 36 428 41 S490 28 523 33 S582 17 608 21 L608 137 L48 137Z"
-                                fill="url(#income-area)" />
-                            <defs>
-                                <linearGradient id="income-area" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#81e3a1" stop-opacity=".14" />
-                                    <stop offset="100%" stop-color="#81e3a1" stop-opacity="0" />
-                                </linearGradient>
-                            </defs>
-                            <path class="chart-expense"
-                                d="M48 111 C86 107 108 105 143 100 S205 91 238 96 S300 81 333 84 S395 76 428 81 S490 68 523 74 S580 60 608 64" />
-                            <path class="chart-income"
-                                d="M48 80 C86 75 107 71 143 69 S205 56 238 59 S300 48 333 52 S395 36 428 41 S490 28 523 33 S582 17 608 21" />
-                            <circle class="chart-marker" cx="608" cy="21" r="4" />
-                            <text class="chart-axis-label" x="47" y="162">Jun</text>
-                            <text class="chart-axis-label" x="158" y="162">Jul</text>
-                            <text class="chart-axis-label" x="270" y="162">Aug</text>
-                            <text class="chart-axis-label" x="382" y="162">Sep</text>
-                            <text class="chart-axis-label" x="494" y="162">Oct</text>
-                            <text class="chart-axis-label" x="596" y="162">Nov</text>
-                        </svg>
-                    </article>
-
-                    <article class="panel spending-panel">
-                        <header class="panel-heading">
-                            <div>
-                                <h2 class="panel-title">Spending by category</h2>
-                                <p class="panel-subtitle">Your expenses, at a glance</p>
-                            </div>
-                            <span class="period-pill">This month</span>
-                        </header>
-                        <div class="spending-score">
-                            <div class="donut-chart" role="img"
-                                aria-label="Spending breakdown: housing 33%, food 22%, transport 17%, shopping 13%, health 9%, other 6%">
-                                <div class="donut-center">
-                                    <strong>₹32.8k</strong>
-                                    <span>Total spend</span>
-                                </div>
-                            </div>
-                            <div class="top-category">
-                                <span>Highest category</span>
-                                <strong>Housing</strong>
-                                <b>₹10,800</b>
-                            </div>
-                        </div>
-                        <div class="category-list">
-                            <div class="category-row">
-                                <span class="category-name"><i class="category-dot"></i>Housing</span>
-                                <span class="category-amount">₹10,800</span>
-                                <span class="category-track"><i class="category-fill" style="width: 100%"></i></span>
-                            </div>
-                            <div class="category-row">
-                                <span class="category-name"><i class="category-dot food"></i>Food &amp; dining</span>
-                                <span class="category-amount">₹7,200</span>
-                                <span class="category-track"><i class="category-fill food"
-                                        style="width: 67%"></i></span>
-                            </div>
-                            <div class="category-row">
-                                <span class="category-name"><i class="category-dot transport"></i>Transport</span>
-                                <span class="category-amount">₹5,580</span>
-                                <span class="category-track"><i class="category-fill transport"
-                                        style="width: 52%"></i></span>
-                            </div>
-                            <div class="category-row">
-                                <span class="category-name"><i class="category-dot shopping"></i>Shopping</span>
-                                <span class="category-amount">₹4,260</span>
-                                <span class="category-track"><i class="category-fill shopping"
-                                        style="width: 39%"></i></span>
-                            </div>
-                            <div class="category-row">
-                                <span class="category-name"><i class="category-dot health"></i>Health &amp; other</span>
-                                <span class="category-amount">₹5,000</span>
-                                <span class="category-track"><i class="category-fill health"
-                                        style="width: 46%"></i></span>
-                            </div>
-                        </div>
-                    </article>
-                </section>
-
-                <section class="lower-grid" aria-label="Transactions and monthly summary">
+                <section class="dashboard-transactions-section" aria-label="Recent transactions">
                     <article class="panel transaction-panel" id="transactions">
                         <header class="panel-heading">
                             <div>
                                 <h2 class="panel-title">Recent transactions</h2>
-                                <p class="panel-subtitle">A snapshot of your latest activity</p>
+                                <p class="panel-subtitle">A snapshot of your latest activity for the selected month</p>
                             </div>
                             <a class="subtle-link" href="transactions.html">All transactions</a>
                         </header>
@@ -285,108 +247,16 @@
                                     </tr>
                                 </thead>
                                 <tbody id="dashboardTableBody">
-                                    
+
                                 </tbody>
                             </table>
                         </div>
                     </article>
-
-                    <article class="panel summary-panel">
-                        <header class="panel-heading">
-                            <div>
-                                <h2 class="panel-title">Monthly summary</h2>
-                                <p class="panel-subtitle">Your balance is moving in the right direction</p>
-                            </div>
-                        </header>
-                        <div class="summary-balance">
-                            <div>
-                                <span>Month-end balance</span>
-                                <strong>₹2,48,560</strong>
-                            </div>
-                            <span class="trend-positive">
-                                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                                    <path d="m2 8 3-3 2 2 3-4m-3 0h3v3" stroke="currentColor" stroke-width="1.3"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                8.2%
-                            </span>
-                        </div>
-                        <div class="summary-bars" role="img"
-                            aria-label="Six-month income and expense summary from June to November">
-                            <div class="summary-month">
-                                <div class="summary-month-bars"><i style="height: 45%"></i><i style="height: 27%"></i>
-                                </div>
-                                <span>Jun</span>
-                            </div>
-                            <div class="summary-month">
-                                <div class="summary-month-bars"><i style="height: 55%"></i><i style="height: 32%"></i>
-                                </div>
-                                <span>Jul</span>
-                            </div>
-                            <div class="summary-month">
-                                <div class="summary-month-bars"><i style="height: 50%"></i><i style="height: 38%"></i>
-                                </div>
-                                <span>Aug</span>
-                            </div>
-                            <div class="summary-month">
-                                <div class="summary-month-bars"><i style="height: 68%"></i><i style="height: 44%"></i>
-                                </div>
-                                <span>Sep</span>
-                            </div>
-                            <div class="summary-month">
-                                <div class="summary-month-bars"><i style="height: 78%"></i><i style="height: 50%"></i>
-                                </div>
-                                <span>Oct</span>
-                            </div>
-                            <div class="summary-month current">
-                                <div class="summary-month-bars"><i style="height: 92%"></i><i style="height: 41%"></i>
-                                </div>
-                                <span>Nov</span>
-                            </div>
-                        </div>
-                        <p class="summary-note"><strong>Nice work.</strong> You’ve set aside 61% of this month’s income
-                            so far.</p>
-                    </article>
-                </section>
-
-                <section class="dashboard-grid trend-section" aria-label="Monthly spending trend">
-                    <article class="panel">
-                        <header class="panel-heading">
-                            <div>
-                                <h2 class="panel-title">Monthly spending trend</h2>
-                                <p class="panel-subtitle">Expenses across the last six months</p>
-                            </div>
-                            <span class="period-pill">Jun – Nov 2026</span>
-                        </header>
-                        <div class="spend-trend-chart" role="img"
-                            aria-label="Monthly spending from June to November. November is currently the lowest month.">
-                            <div class="trend-scale"><span>₹40k</span><span>₹20k</span><span>₹0</span></div>
-                            <div class="trend-plot">
-                                <div class="trend-gridline"></div>
-                                <div class="trend-gridline"></div>
-                                <div class="trend-gridline"></div>
-                                <div class="trend-columns">
-                                    <div class="trend-column"><i style="height: 82%"></i><span>Jun</span></div>
-                                    <div class="trend-column"><i style="height: 74%"></i><span>Jul</span></div>
-                                    <div class="trend-column"><i style="height: 91%"></i><span>Aug</span></div>
-                                    <div class="trend-column"><i style="height: 68%"></i><span>Sep</span></div>
-                                    <div class="trend-column"><i style="height: 77%"></i><span>Oct</span></div>
-                                    <div class="trend-column current"><i style="height: 58%"></i><span>Nov</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                    <aside class="panel trend-summary">
-                        <p class="eyebrow">This month</p>
-                        <strong>₹32,840</strong>
-                        <span class="trend-positive">4.6% lower than October</span>
-                        <p>Housing is the largest expense category in this sample period.</p>
-                        <a class="subtle-link" href="analytics.html">Explore analytics</a>
-                    </aside>
                 </section>
             </main>
         </div>
     </div>
     <script type="module" src="../js/dashboard.js"></script>
 </body>
+
 </html>
