@@ -72,7 +72,7 @@ export function applyAvatarElement(el, profile) {
 
 export function syncProfileUI() {
     const profile = getUserProfile();
-    const displayName = profile?.fullName?.trim() || 'Alex Morgan';
+    const displayName = profile?.fullName?.trim() || 'Rohan Mehta';
 
     const sidebarName = document.querySelector('#sidebarName');
     const sidebarAvatar = document.querySelector('#sidebarAvatar');

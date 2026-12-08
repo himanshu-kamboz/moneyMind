@@ -31,9 +31,9 @@ if (profileSection) {
     const avatarFileInput = document.querySelector('#avatarFileInput');
 
     const defaultProfile = {
-        fullName: fullNameInput?.value || 'Alex Morgan',
-        email: emailInput?.value || 'alex.morgan@example.com',
-        username: usernameInput?.value || 'alexmorgan'
+        fullName: fullNameInput?.value || 'Rohan Mehta',
+        email: emailInput?.value || 'rohan.mehta@example.com',
+        username: usernameInput?.value || 'rohanmehta'
     };
 
     function getActiveProfile() {
@@ -346,6 +346,7 @@ confirmDeleteBtn?.addEventListener('click', () => {
     clearTransactions();
     localStorage.removeItem('userProfile');
     localStorage.removeItem('moneyMindAccount');
+    localStorage.removeItem('moneyMindAccounts');
     localStorage.removeItem('moneyMindRememberEmail');
     deleteAccountDialog?.close();
     window.location.href = '../index.html';
